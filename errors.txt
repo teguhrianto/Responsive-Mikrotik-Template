@@ -1,104 +1,72 @@
-# This file contains error messages which are shown to user, when http/https
-# login is used.
-# These messages can be changed to make user interface more friendly, including
-# translations to different languages.
+# MikroTik Hotspot — error messages
 #
-# Various variables can be used here as well. Most frequently used ones are:
-#	$(error-orig)	- original error message from hotspot
-#	$(ip)		- ip address of a client
-#	$(username)	- username of client trying to log in
+# These messages are shown to guests when HTTP/HTTPS login is used. Translate
+# them freely; the key on the left must stay unchanged.
+#
+# Variables you can use:
+#   $(error-orig)  original RouterOS error
+#   $(ip)          client IP address
+#   $(username)    username the client tried to use
+#
+# Keep messages short and friendly. Avoid exposing internal details to guests.
 
-# internal-error
-# It should never happen. If it will, error page will be shown
-# displaying this error message (error-orig will describe what has happened)
+# Should never happen. If it does, $(error-orig) explains what went wrong.
 
-internal-error = internal error ($(error-orig))
+internal-error = Something went wrong on the router. Please try again. ($(error-orig))
 
-# config-error
-# Should never happen if hotspot is configured properly.
+# Should never happen when the hotspot is configured correctly.
 
-config-error = configuration error ($(error-orig))
+config-error = This hotspot is not configured correctly. Please contact the network administrator. ($(error-orig))
 
-# not-logged-in
-# Will happen, if status or logout page is requested by user,
-# which actually is not logged in
+# The client requested /status or /logout without being signed in.
 
-not-logged-in = you are not logged in (ip $(ip))
+not-logged-in = You are not signed in (IP $(ip)). Please sign in to continue.
 
-# ippool-empty
-# IP address for user is to be assigned from ip pool, but there are no more
-# addresses in that pool
+# The IP pool for clients is exhausted.
 
-ippool-empty = cannot assign ip address - no more free addresses from pool
+ippool-empty = No IP addresses are available right now. Please try again in a moment.
 
-# shutting-down
-# When shutdown is executed, new clients are not accepted
+# The hotspot service is shutting down.
 
-shutting-down = hotspot service is shutting down
+shutting-down = The hotspot is shutting down. Please try again later.
 
-# user-session-limit
-# If user profile has limit of shared-users, then this error will be shown
-# after reaching this limit
+# The user profile's shared-users limit was reached.
 
-user-session-limit = no more sessions are allowed for user $(username)
+user-session-limit = You have reached the maximum number of devices for $(username).
 
-# license-session-limit
-# Depending on licence number of active hotspot clients is limited to
-# one or another amount. If this limit is reached, following error is displayed.
+# The RouterOS licence session limit was reached.
 
-license-session-limit = session limit reached ($(error-orig))
+license-session-limit = The network has reached its session limit. Please try again later. ($(error-orig))
 
-# wrong-mac-username
-# If username looks like MAC address (12:34:56:78:9a:bc), but is not
-# a MAC address of this client, login is rejected
+# The username looks like a MAC address but does not belong to this client.
 
-wrong-mac-username = invalid username ($(username)): this MAC address is not yours
+wrong-mac-username = $(username) is not the username for this device.
 
-# chap-missing
-# If http-chap login method is used, but hotspot program does not receive
-# back encrypted password, this error message is shown.
-# Possible reasons of failure:
-#	- JavaScript is not enabled in web browser;
-#	- login.html page is not valid;
-#	- challenge value has expired on server (more than 1h of inactivity);
-#	- http-chap login method is recently removed;
-# If JavaScript is enabled and login.html page is valid,
-# then retrying to login usually fixes this problem.
+# HTTP-CHAP failed: JavaScript disabled, stale challenge, or invalid page.
 
-chap-missing = web browser did not send challenge response (try again, enable JavaScript)
+chap-missing = Your browser could not complete the secure sign-in. Please try again.
 
-# invalid-username
-# Most general case of invalid username or password. If RADIUS server
-# has sent an error string with Access-Reject message, then it will
-# override this setting.
+# The most common failure: wrong username or password.
 
-invalid-username = invalid username or password
+invalid-username = Incorrect username or password. Please try again.
 
-# invalid-mac
-# Local users (on hotspot server) can be bound to some MAC address. If login
-# from different MAC is tried, this error message will be shown.
+# A local user is bound to a different MAC address.
 
-invalid-mac = user $(username) is not allowed to log in from this MAC address
+invalid-mac = $(username) cannot sign in from this device.
 
-# uptime-limit, traffic-limit
-# For local hotspot users in case if limits are reached
+# Local user limits were reached.
 
-uptime-limit = user $(username) has reached uptime limit
-traffic-limit = user $(username) has reached traffic limit
+uptime-limit = $(username) has reached the time limit for this session.
+traffic-limit = $(username) has reached the data limit for this session.
 
-# radius-timeout
-# User is authenticated by RADIUS server, but no response is received from it,
-# following error will be shown.
+# RADIUS did not answer in time.
 
-radius-timeout = RADIUS server is not responding
+radius-timeout = The authentication server is not responding. Please try again.
 
-# auth-in-progress
-# Authorization in progress. Client already has issued an authorization request
-# which is not yet complete.
+# A previous authorization request is still pending.
 
-auth-in-progress = already authorizing, retry later
+auth-in-progress = Sign-in is already in progress. Please wait a moment.
 
-# radius-reply
-# Radius server returned some custom error message
+# Custom message returned by the RADIUS server.
 
 radius-reply = $(error-orig)

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef1f8">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <title>Keluar · $(identity)</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/theme.css">
+</head>
+<body class="page page--logout">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <main class="shell" id="main">
+    <section class="brand" aria-labelledby="brand-title">
+      <div class="brand-top">
+        <div class="logo-tile">
+          <img src="../img/logo.svg" alt="Aurora" width="64" height="64">
+        </div>
+        <span class="pill"><span class="dot" aria-hidden="true"></span> Wi-Fi Tamu</span>
+      </div>
+
+      <div class="brand-content">
+        <p class="eyebrow">$(identity)</p>
+        <h1 id="brand-title">Anda offline.</h1>
+        <p class="brand-copy">Sesi Anda berakhir dengan aman. Hubungkan kembali kapan pun Anda siap.</p>
+      </div>
+
+      <p class="brand-foot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="4" y="10" width="16" height="11" rx="3"/>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+        </svg>
+        Diamankan oleh MikroTik RouterOS
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="panel-title">
+      <div class="panel-top">
+        <span class="step">Ringkasan</span>
+        <div class="panel-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti ke tema gelap">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <h2 id="panel-title">Ringkasan sesi</h2>
+        <p class="sub">Berikut catatan sesi terakhir Anda di <strong>$(identity)</strong>.</p>
+
+        <dl class="stat-grid">
+          <div class="stat">
+            <dt>Nama pengguna</dt>
+            <dd>$(username)</dd>
+          </div>
+          <div class="stat">
+            <dt>Alamat IP</dt>
+            <dd>$(ip)</dd>
+          </div>
+          <div class="stat stat--mac">
+            <dt>Alamat MAC</dt>
+            <dd>$(mac)</dd>
+          </div>
+          <div class="stat">
+            <dt>Durasi sesi</dt>
+            <dd>$(uptime)</dd>
+          </div>
+          <div class="stat stat--wide">
+            <dt>Data terpakai</dt>
+            <dd class="split">
+              <span>$(bytes-out-nice) <small>unduh</small></span>
+              <span>$(bytes-in-nice) <small>unggah</small></span>
+            </dd>
+          </div>
+        </dl>
+
+        <form class="form form--logout" action="$(link-login)" name="login" method="post" onsubmit="return openLogin()">
+          <button class="btn btn--primary" type="submit">
+            Masuk lagi
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <p class="panel-foot">Didukung oleh <strong>MikroTik RouterOS</strong></p>
+    </section>
+  </main>
+
+  <script>
+    function openLogin() {
+      if (window.name !== 'hotspot_logout') {
+        return true;
+      }
+
+      var popup = window.open('$(link-login)', '_blank', '');
+      if (!popup) {
+        return true;
+      }
+
+      popup.focus();
+      window.close();
+      return false;
+    }
+  </script>
+
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# MikroTik Hotspot — pesan kesalahan (Bahasa Indonesia)
+#
+# Terjemahkan dengan bebas; kunci di sebelah kiri jangan diubah.
+#
+# Variabel yang tersedia: $(error-orig), $(ip), $(username)
+
+internal-error = Terjadi kesalahan pada router. Silakan coba lagi. ($(error-orig))
+
+config-error = Hotspot ini belum dikonfigurasi dengan benar. Silakan hubungi administrator jaringan. ($(error-orig))
+
+not-logged-in = Anda belum masuk (IP $(ip)). Silakan masuk untuk melanjutkan.
+
+ippool-empty = Tidak ada alamat IP yang tersedia saat ini. Silakan coba lagi sebentar lagi.
+
+shutting-down = Hotspot sedang dimatikan. Silakan coba lagi nanti.
+
+user-session-limit = Anda telah mencapai jumlah perangkat maksimum untuk $(username).
+
+license-session-limit = Jaringan telah mencapai batas sesi. Silakan coba lagi nanti. ($(error-orig))
+
+wrong-mac-username = $(username) bukan nama pengguna untuk perangkat ini.
+
+chap-missing = Browser Anda tidak dapat menyelesaikan proses masuk yang aman. Silakan coba lagi.
+
+invalid-username = Nama pengguna atau kata sandi salah. Silakan coba lagi.
+
+invalid-mac = $(username) tidak dapat masuk dari perangkat ini.
+
+uptime-limit = $(username) telah mencapai batas waktu untuk sesi ini.
+traffic-limit = $(username) telah mencapai batas data untuk sesi ini.
+
+radius-timeout = Server autentikasi tidak merespons. Silakan coba lagi.
+
+auth-in-progress = Proses masuk sedang berlangsung. Silakan tunggu sebentar.
+
+radius-reply = $(error-orig)

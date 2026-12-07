@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Aurora">
+  <defs>
+    <linearGradient id="aurora-bg" x1="6" y1="58" x2="58" y2="6" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4059e8"/>
+      <stop offset=".55" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="aurora-shine" x1="2" y1="2" x2="46" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="aurora-clip">
+      <rect width="64" height="64" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#aurora-clip)">
+    <rect width="64" height="64" fill="url(#aurora-bg)"/>
+    <path d="M0 0h64v26C46 34 24 30 0 46Z" fill="url(#aurora-shine)"/>
+    <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 51 29 14.5c1.2-2.6 4.8-2.6 6 0L51 51"/>
+      <path d="M21 38h22"/>
+    </g>
+  </g>
+  <rect x=".9" y=".9" width="62.2" height="62.2" rx="17.3" fill="none" stroke="#ffffff" stroke-opacity=".34" stroke-width="1.8"/>
+</svg>

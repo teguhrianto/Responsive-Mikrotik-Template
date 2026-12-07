@@ -366,25 +366,26 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 92px;
+  width: 64px;
   height: 64px;
-  padding: 9px 12px;
-  border-radius: 17px;
-  background: #fff;
-  box-shadow:
-    0 16px 34px -16px rgba(0, 0, 0, 0.65),
-    inset 0 0 0 1px rgba(10, 18, 48, 0.06);
+  padding: 0;
+  border-radius: 18px;
+  background: transparent;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.38));
   text-decoration: none;
-  transition: transform 0.2s var(--ease);
+  transition:
+    transform 0.2s var(--ease),
+    filter 0.2s var(--ease);
 }
 
 .logo-tile:hover {
   transform: translateY(-1px);
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.45));
 }
 
 .logo-tile img {
-  width: auto;
-  height: 44px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
 }
 
@@ -514,6 +515,20 @@ button {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.panel-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.panel-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.18));
 }
 
 .panel-actions {
@@ -1386,14 +1401,14 @@ input::-ms-clear {
   }
 
   .logo-tile {
-    width: 76px;
-    height: 54px;
-    padding: 7px 10px;
-    border-radius: 14px;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
   }
 
   .logo-tile img {
-    height: 37px;
+    width: 56px;
+    height: 56px;
   }
 
   .pill {

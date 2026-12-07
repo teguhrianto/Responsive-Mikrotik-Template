@@ -133,7 +133,7 @@ usable.
 A hotspot page uses a handful of components: a card, a form, inputs, buttons, badges,
 stat cards and a traffic bar. Hand-written CSS is smaller, has no dependency updates,
 and can be designed around captive-portal constraints. Aurora's first load is roughly
-51 KB with no external requests. The trade-off is that there are no Bootstrap utility
+44 KB with no external requests. The trade-off is that there are no Bootstrap utility
 classes; customization happens through CSS custom properties at the top of
 `css/theme.css`.
 

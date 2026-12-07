@@ -25,7 +25,7 @@ RouterOS `md5.js` required for CHAP.
 | CSS | Bootstrap 4 + theme (≈154 KB) | 27 KB custom, no framework |
 | JavaScript | jQuery + Popper + Tether + Bootstrap (≈177 KB) | 4.0 KB vanilla JS |
 | Background | 803 KB JPEG | Pure CSS gradient (photo optional) |
-| First load | ≈1.2 MB | **≈51 KB** (≈58 KB with CHAP) |
+| First load | ≈1.2 MB | **≈44 KB** (≈51 KB with CHAP) |
 | Layout | Bootstrap grid / floats | CSS Grid, mobile-first |
 | Theme | Fixed light | Follows the OS + remembered light/dark toggle |
 | Inputs | 14 px | 16 px (no iOS zoom), 54 px tall |
@@ -62,7 +62,7 @@ Latvian is included as a complete second page set:
 
 ## Highlights
 
-- **Tiny and offline-friendly** — ~51 KB first load, no external fonts, scripts or images.
+- **Tiny and offline-friendly** — ~44 KB first load, no external fonts, scripts or images.
 - **Mobile-first** — single column on phones, 16 px inputs, 54 px buttons, safe-area insets.
 - **Light + dark** — follows `prefers-color-scheme`, with a toggle remembered in `localStorage`.
 - **Accessible by construction** — real `<label>`s, visible focus states, ARIA labels, `prefers-reduced-motion`, high-contrast palette.
@@ -104,10 +104,13 @@ when RouterOS enables HTTP-CHAP.
 
 ### Logo
 
-Replace `img/logo.png` with your own logo. The supplied file is 172 × 132 px with a
-transparent background and displays at 44 px tall. If your logo has a different aspect
-ratio, update the `width`/`height` attributes in the pages (and `lv/` pages) or adjust
-`.logo-tile img` in `css/theme.css`.
+<img src="screenshot/logo.webp" alt="Aurora monogram logo" width="96">
+
+Replace `img/logo.svg` with your own square mark. The supplied logo is a 64 × 64 SVG
+monogram and is displayed at 64 px (56 px on phones). For a raster replacement, export
+at 2×/3× (for example 192 × 192 px), keep a square aspect ratio, and update the
+`width`/`height` attributes in the pages (and `lv/` pages) if needed. A rectangular
+logo may also need `.logo-tile` / `.logo-tile img` adjustments in `css/theme.css`.
 
 ### Network name
 
@@ -200,7 +203,7 @@ updating that function.
 ├── css/theme.css           Design system (tokens, light/dark, responsive)
 ├── js/theme.js             Applies the saved theme before first paint
 ├── js/app.js               Theme toggle, password reveal, traffic bar
-├── img/logo.png            Replace with your logo
+├── img/logo.svg            Replace with your logo
 ├── xml/                    WISPA XML replies (protocol, do not restyle)
 ├── lv/                     Complete Latvian page set
 ├── docs/research.md        Research notes and sources
@@ -290,12 +293,12 @@ That is RouterOS's `refresh-timeout` setting; the meta refresh is intentional.
 | Asset | Size |
 | --- | --- |
 | `login.html` | 9.2 KB |
-| `css/theme.css` | 27 KB |
+| `css/theme.css` | 27.4 KB |
 | `js/app.js` | 4.0 KB |
 | `js/theme.js` | 0.4 KB |
-| `img/logo.png` | 6.7 KB |
-| `favicon.png` | 3.9 KB |
-| **First load** | **≈51 KB** (58 KB with CHAP) |
+| `img/logo.svg` | 1.2 KB |
+| `favicon.png` | 1.7 KB |
+| **First load** | **≈44 KB** (51 KB with CHAP) |
 
 Uncompressed, no external requests. The README screenshots are not part of the theme.
 

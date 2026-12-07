@@ -15,6 +15,7 @@ Complete rewrite of the theme ("Aurora").
 - Complete Latvian page set (`lv/`) in the new design.
 - `docs/research.md` with RouterOS template rules and sources.
 - WebP screenshots for the README.
+- New Aurora monogram logo and favicon.
 
 ### Changed
 
@@ -22,7 +23,6 @@ Complete rewrite of the theme ("Aurora").
   `radvert.html`, `rlogin.html` and `redirect.html` rewritten with semantic HTML5.
 - `errors.txt` rewritten in friendlier language (English + Latvian).
 - Login now supports the modern `target` language switcher (`EN` / `LV`).
-- Image assets optimized: logo 6.7 KB, favicon 3.9 KB.
 
 ### Removed
 
@@ -32,6 +32,7 @@ Complete rewrite of the theme ("Aurora").
 - The 803 KB `img/bg.jpg`; the default background is now pure CSS, with an optional
   `--bg-photo` variable for anyone who wants a photo.
 - Old screenshot images (replaced with current WebP captures).
+- The old eye/company-name `img/logo.png` (replaced by `img/logo.svg`).
 
 ### Compatibility
 

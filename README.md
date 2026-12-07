@@ -1,54 +1,57 @@
 <div align="center">
 
-<img src="screenshot/login-light.webp" alt="Aurora — a modern MikroTik hotspot login page" width="880">
+<img src="screenshot/logo.webp" alt="Aurora" width="76">
 
-# Responsive MikroTik Template — Aurora
+# Aurora
 
-**A modern, dependency-free MikroTik Hotspot theme.**
-Responsive, accessible, dark-mode ready, and fast on the slowest guest phone.
+### A professional, modern MikroTik Hotspot theme.
 
-[Install](#install) · [Customize](#customize) · [Files](#files) · [Variables](#routeros-variables) · [Troubleshooting](#troubleshooting)
+**Your guests see this page before they see the internet. Make it count.**
+
+<p>
+  <img alt="RouterOS 6.x / 7.x" src="https://img.shields.io/badge/RouterOS-6.x%20%2F%207.x-4059e8?style=flat-square">
+  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-none-16a34a?style=flat-square">
+  <img alt="First load ~44 KB" src="https://img.shields.io/badge/first%20load-~44%20KB-0e7490?style=flat-square">
+  <img alt="Light and dark" src="https://img.shields.io/badge/theme-light%20%2B%20dark-2563eb?style=flat-square">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0f172a?style=flat-square"></a>
+</p>
+
+<img src="screenshot/showcase.webp" alt="Aurora hotspot login page on desktop and mobile" width="100%">
+
+[Quick start](#quick-start) · [Screens](#screens) · [Make it yours](#make-it-yours) · [Reference](#reference)
 
 </div>
 
 ---
 
-## Why this rewrite
+## The first impression your Wi-Fi deserves
 
-The old template was built on Bootstrap 4, jQuery, Popper, Tether and an
-803 KB background photo. Aurora throws all of that away and keeps only what a captive
-portal actually needs: HTML, one CSS file, two small JavaScript files, and the
-RouterOS `md5.js` required for CHAP.
+Most captive portals are an afterthought: a white card, a default input, a background photo that takes three seconds to load on hotel Wi-Fi.
 
-| | Legacy template | Aurora v3 |
-| --- | --- | --- |
-| CSS | Bootstrap 4 + theme (≈154 KB) | 27 KB custom, no framework |
-| JavaScript | jQuery + Popper + Tether + Bootstrap (≈177 KB) | 4.0 KB vanilla JS |
-| Background | 803 KB JPEG | Pure CSS gradient (photo optional) |
-| First load | ≈1.2 MB | **≈44 KB** (≈51 KB with CHAP) |
-| Layout | Bootstrap grid / floats | CSS Grid, mobile-first |
-| Theme | Fixed light | Follows the OS + remembered light/dark toggle |
-| Inputs | 14 px | 16 px (no iOS zoom), 54 px tall |
-| Accessibility | Low-contrast text, unlabelled fields | Labels, focus rings, ARIA, reduced motion |
-| Build step | Sass | None — edit and upload |
+Aurora treats the hotspot as part of your brand. It is a **professional, modern guest Wi-Fi experience for MikroTik RouterOS** — designed for the phone first, fast enough for a captive portal, and simple enough to deploy with Winbox and no build step.
 
-No CDN, no Google Fonts, no external requests. Everything loads from the router,
-which matters because guests cannot reach the internet before they log in.
+Built for hotels, cafés, co-working spaces, offices and campuses — anywhere the Wi-Fi login is part of the guest experience.
 
-> The legacy Bootstrap 4 version lives at
-> [teguhrianto/responsive-mikrotik-template-bootstrap4](https://github.com/teguhrianto/responsive-mikrotik-template-bootstrap4).
+No Bootstrap. No jQuery. No CDN. No Google Fonts. Every asset is served by the router, which is exactly what a guest needs before they have internet access.
 
-## Preview
+## What makes it feel professional
+
+- **Designed, not assembled.** A split-panel layout, confident typography, restrained motion and a custom monogram logo — not a Bootstrap card with default buttons.
+- **Built for the phone first.** 16 px inputs, 54 px primary buttons, one-column mobile layout, safe-area insets, and no iOS zoom-on-focus.
+- **Light and dark, done properly.** Follows the guest's operating system, remembers their choice, and applies the theme before the first paint.
+- **Accessible where it matters.** Real labels, visible focus rings, ARIA labels on icon buttons, reduced-motion support, and high-contrast text.
+- **RouterOS-native.** HTTP-CHAP, trial access, error messages, advertisements, MAC login, WISPA redirects and per-language folders are preserved.
+- **Light enough to load on hotel Wi-Fi.** About **44 KB** for the whole login experience; roughly **51 KB** with CHAP. No external requests.
+
+## Screens
+
+Every page in the guest journey is designed — not just the login.
 
 | Desktop · light | Desktop · dark |
 | --- | --- |
-| ![Login — light](screenshot/login-light.webp) | ![Login — dark](screenshot/login-dark.webp) |
+| ![Login page, light theme](screenshot/login-light.webp) | ![Login page, dark theme](screenshot/login-dark.webp) |
 
-| Mobile · login | Mobile · session |
-| --- | --- |
-| <img src="screenshot/login-mobile.webp" alt="Mobile login" width="280"> | <img src="screenshot/status-mobile.webp" alt="Mobile session" width="280"> |
-
-| Session | Signed out |
+| Session overview | Signed out |
 | --- | --- |
 | ![Session overview](screenshot/status-light.webp) | ![Signed out](screenshot/logout-light.webp) |
 
@@ -56,71 +59,84 @@ which matters because guests cannot reach the internet before they log in.
 | --- | --- |
 | ![Connected](screenshot/connected.webp) | ![Error](screenshot/error.webp) |
 
-Latvian is included as a complete second page set:
+| Mobile · login | Mobile · session |
+| --- | --- |
+| <img src="screenshot/login-mobile.webp" alt="Mobile login" width="280"> | <img src="screenshot/status-mobile.webp" alt="Mobile session" width="280"> |
 
-<img src="screenshot/login-lv-mobile.webp" alt="Latvian login page" width="280">
+The same layout is available in Latvian, with its own translated error messages:
 
-## Highlights
+<img src="screenshot/login-lv-mobile.webp" alt="Latvian mobile login" width="280">
 
-- **Tiny and offline-friendly** — ~44 KB first load, no external fonts, scripts or images.
-- **Mobile-first** — single column on phones, 16 px inputs, 54 px buttons, safe-area insets.
-- **Light + dark** — follows `prefers-color-scheme`, with a toggle remembered in `localStorage`.
-- **Accessible by construction** — real `<label>`s, visible focus states, ARIA labels, `prefers-reduced-motion`, high-contrast palette.
-- **RouterOS features preserved** — HTTP-CHAP, trial, error messages, advertisements, MAC login, session statistics, WISPA redirects and multi-language directories.
-- **Zero build step** — edit the files and upload them with Winbox/WebFig.
-- **Progressive enhancement** — the login form works without JavaScript; only CHAP needs it, as RouterOS requires.
+## Built for RouterOS, not just browsers
 
-## Install
+Aurora is a page set for the RouterOS hotspot servlet. It keeps the flows that actually make a hotspot work.
 
-### 1. Upload the theme
+| Feature | What Aurora does |
+| --- | --- |
+| **HTTP-CHAP** | Hidden `sendin` form, `md5.js`, and `doLogin()` — rendered only when `$(chap-id)` exists |
+| **Trial access** | A friendly trial callout driven by `$(trial)` |
+| **Errors** | Human-readable `errors.txt` in English and Latvian, shown in a proper alert |
+| **Advertisements** | `radvert.html`, blocked/pending states, and a manual fallback link |
+| **MAC login** | Hides the logout action and explains the automatic session |
+| **Session stats** | IP, MAC, uptime, time left, data used, and a proportional traffic bar |
+| **Multi-language** | English + Latvian, switchable with `target`, with per-folder `errors.txt` |
+| **WISPA / redirects** | `xml/` replies and the byte-0 `http-status` / `http-header` directives preserved |
 
-1. Download or clone this repository.
-2. In Winbox/WebFig open **Files** and create a folder, for example `aurora`.
-3. Upload the **contents** of this repository into that folder — including the
-   `css`, `js`, `img`, `xml` and `lv` directories.
+## Fast by design
+
+The old theme loaded Bootstrap, jQuery, Popper, Tether and an 803 KB background photo. Aurora ships a hand-written design system instead.
+
+|  | Legacy | Aurora |
+| --- | --- | --- |
+| CSS | Bootstrap 4 + theme, ≈154 KB | 27.4 KB custom |
+| JavaScript | jQuery + Popper + Tether + Bootstrap, ≈177 KB | 4.4 KB vanilla |
+| Background | 803 KB JPEG | Pure CSS gradient |
+| Logo | 56 KB PNG | 1.2 KB SVG |
+| Theme | Fixed light | System light/dark + toggle |
+| **First load** | **≈1.2 MB** | **≈44 KB** (≈51 KB with CHAP) |
+
+The theme makes no external requests: every font, image and script is served by the router. The README screenshots and badges are documentation only.
+
+## Quick start
+
+Three steps. No build step, no package manager, no Sass.
+
+1. **Upload the contents** of this repository to a folder on the router, for example
+   `aurora`. Include `css/`, `js/`, `img/`, `xml/`, `lv/` and `md5.js`.
+2. **Point the hotspot profile at it:**
+
+   ```routeros
+   /ip hotspot profile set [find] html-directory-override=aurora
+   ```
+
+3. **Reload the hotspot page** in a private window so the old CSS is not cached.
 
 Do **not** upload `docs/`, `screenshot/`, `README.md`, `CHANGELOG.md`, `LICENSE`,
-`.git`, `.github` or `.gitignore`; they are documentation only and waste router storage.
+`.git`, `.github` or `.gitignore` — they are documentation only and waste router storage.
 
-### 2. Point the hotspot profile at the folder
+Keep `md5.js` in the root of the HTML directory; the login page loads it only when
+RouterOS enables HTTP-CHAP.
 
-```routeros
-/ip hotspot profile set [find] html-directory-override=aurora
-```
-
-If `html-directory-override` is missing or the folder does not exist, RouterOS falls
-back to `html-directory` (usually `hotspot`). You can also simply replace the files
-inside the default `hotspot` folder instead.
-
-### 3. Reload the hotspot page
-
-Open the hotspot in a private window (or hard-refresh) so the old CSS is not cached.
-No reboot is required.
-
-**Keep `md5.js` in the root of the HTML directory.** The login page loads it only
-when RouterOS enables HTTP-CHAP.
-
-## Customize
+## Make it yours
 
 ### Logo
 
-<img src="screenshot/logo.webp" alt="Aurora monogram logo" width="96">
+<img src="screenshot/logo.webp" alt="Aurora monogram" width="88">
 
 Replace `img/logo.svg` with your own square mark. The supplied logo is a 64 × 64 SVG
-monogram and is displayed at 64 px (56 px on phones). For a raster replacement, export
-at 2×/3× (for example 192 × 192 px), keep a square aspect ratio, and update the
-`width`/`height` attributes in the pages (and `lv/` pages) if needed. A rectangular
-logo may also need `.logo-tile` / `.logo-tile img` adjustments in `css/theme.css`.
+monogram displayed at 64 px (56 px on phones). For a raster replacement, export at
+2×/3× (for example 192 × 192 px), keep a square aspect ratio, and update the
+`width`/`height` attributes in the pages if needed.
 
 ### Network name
 
-The name is the RouterOS identity:
+The name comes from RouterOS:
 
 ```routeros
 /system identity set name="Aurora Guest Network"
 ```
 
-It appears in the eyebrow text, headings and page titles through `$(identity)`.
+It appears through `$(identity)` in the eyebrow text, headings and page titles.
 
 ### Colors
 
@@ -139,10 +155,10 @@ All colors are CSS custom properties at the top of `css/theme.css`:
 }
 ```
 
-The dark theme is a second block in the same file (`:root[data-theme="dark"]`).
-Keep the button gradient dark enough for white text, or change the button text color.
+The dark theme is the next block, `:root[data-theme="dark"]`. Keep the button gradient
+dark enough for white text, or change the button text color.
 
-### Background photo (optional)
+### Background photo
 
 The default background is pure CSS. To use a photo, put it in `img/` and add:
 
@@ -152,40 +168,41 @@ The default background is pure CSS. To use a photo, put it in `img/` and add:
 }
 ```
 
-Resize/compress the photo first — it is downloaded by every guest. Keep it under
-~150 KB and remember that it is layered behind the gradient glows.
+Compress it first — every guest downloads it. Keep it under ~150 KB.
 
 ### Wording
 
-Edit the HTML directly. Useful examples:
+Edit the HTML directly. Common adaptations:
 
 - `Username` → `Room number` or `Voucher code`
 - `Password` → `Surname` or `PIN`
 - `Connect to internet` → `Get online`
 
-Leave every `$(...)` expression untouched; RouterOS replaces those on the server.
+Leave every `$(...)` expression untouched; RouterOS replaces it on the server.
 
 ### Language
 
-English is the root page set and Latvian is in `lv/`. To add another language:
+English is the root page set; Latvian is in `lv/`. To add another language:
 
-1. Copy `lv/` to a new folder, for example `id/`, and translate the visible text.
-2. Keep `lang="id"` on `<html>` and update the asset paths (`../css/...`).
+1. Copy `lv/` to a new folder, for example `id/`, and translate the text.
+2. Set `lang="id"` on `<html>` and keep the `../` asset paths.
 3. Add a link on the login page:
    `$(link-login-only)?dst=$(link-orig-esc)&amp;target=id`
 4. Translate `errors.txt` in that folder.
-5. Add the control labels for the new language to `LABELS` in `js/app.js`.
+5. Add the control labels to `LABELS` in `js/app.js`.
 
 To remove Latvian, delete `lv/` and the `LV` links in `login.html`.
 
 ### HTTP-CHAP
 
 CHAP is handled by the hidden `sendin` form and `md5.js`. If `$(chap-id)` is present,
-the login form calls `doLogin()` and posts `hexMD5(chap-id + password + chap-challenge)`
-instead of the plain password. Do not rename the `login` or `sendin` forms without
-updating that function.
+the login form posts `hexMD5(chap-id + password + chap-challenge)` instead of the plain
+password. Do not rename the `login` or `sendin` forms without updating `doLogin()`.
 
-## Files
+## Reference
+
+<details>
+<summary><strong>File map</strong></summary>
 
 ```
 .
@@ -197,7 +214,7 @@ updating that function.
 ├── radvert.html            Advertisement redirect
 ├── rlogin.html             Redirect to login (WISPA + HTTP 302)
 ├── redirect.html           Generic redirect
-├── errors.txt              Human-readable error messages
+├── errors.txt              Guest-facing error messages
 ├── md5.js                  RouterOS HTTP-CHAP helper (required)
 ├── favicon.png
 ├── css/theme.css           Design system (tokens, light/dark, responsive)
@@ -210,9 +227,10 @@ updating that function.
 └── screenshot/             README images only — do not upload
 ```
 
-## RouterOS variables
+</details>
 
-The theme uses the standard hotspot servlet variables. Do not rename them.
+<details>
+<summary><strong>RouterOS variables used</strong></summary>
 
 | Variable | Meaning |
 | --- | --- |
@@ -231,7 +249,7 @@ The theme uses the standard hotspot servlet variables. Do not rename them.
 | `$(mac)`, `$(mac-esc)` | Client MAC address (plain / escaped) |
 | `$(ip)` | Client IP address |
 | `$(chap-id)`, `$(chap-challenge)` | HTTP-CHAP values |
-| `$(login-by)` | `trial`, `mac`, `cookie`, `http-chap`, … |
+| `$(login-by)` | Authentication method |
 | `$(login-by-mac)` | `yes` / `no` — automatic MAC login |
 | `$(uptime)` | Current session uptime |
 | `$(session-time-left)` | Remaining session time |
@@ -243,33 +261,39 @@ The theme uses the standard hotspot servlet variables. Do not rename them.
 | `$(http-status)`, `$(http-header)` | HTTP status/header directives in `rlogin.html` / `redirect.html` |
 
 `$(bytes-in)` is traffic **from** the client (upload); `$(bytes-out)` is traffic
-**to** the client (download). Conditionals use `$(if variable)`, `$(elif ...)`,
-`$(else)` and `$(endif)`.
+**to** the client (download). Conditionals use `$(if ...)`, `$(elif ...)`, `$(else)`
+and `$(endif)`.
 
-## Compatibility
+</details>
+
+<details>
+<summary><strong>Compatibility</strong></summary>
 
 - Targets **RouterOS 6.x and 7.x** hotspot servlets.
-- Modern browsers: current Chrome, Edge, Firefox and Safari, including their captive
-  portal mini-browsers.
-- No Internet Explorer support (and no need for it).
+- Modern browsers, including the captive portal mini-browsers on iOS and Android.
+- No Internet Explorer support.
 - The only third-party JavaScript is RouterOS `md5.js` for HTTP-CHAP. Without
-  JavaScript, PAP login still works; without CHAP, `doLogin()` is not rendered at all.
+  JavaScript, PAP login still works; without CHAP, `doLogin()` is not rendered.
 - If your hotspot runs on HTTPS, check the links RouterOS generates; some servlet
   variables historically return `http://` URLs. See the
   [hotspot customisation manual](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md).
+- Not tested on every RouterOS build; stage it on a test hotspot before production.
 
-## Troubleshooting
+</details>
+
+<details>
+<summary><strong>Troubleshooting</strong></summary>
 
 **The old design still appears.**
 Check `html-directory-override`, confirm the files are in that exact folder, and
-hard-refresh / open a private window.
+hard-refresh or open a private window.
 
 **CSS or JavaScript is missing (404).**
 Upload the `css/`, `js/` and `img/` folders too, not just the HTML files.
 
 **Login does nothing.**
 If CHAP is enabled, `md5.js` must be in the HTML root and JavaScript must be enabled.
-The `chap-missing` message in `errors.txt` covers this case.
+The `chap-missing` message covers this case.
 
 **The theme toggle is missing.**
 `js/app.js` did not load, or JavaScript is disabled. The page still works; the toggle
@@ -279,40 +303,47 @@ is an enhancement.
 Upload the `lv/` folder, or remove the `LV` link from `login.html`.
 
 **iPhone zooms into the username field.**
-Do not reduce the input font below 16 px. The zoom is Safari's response to small
-form text.
+Do not reduce the input font below 16 px.
 
 **The advertisement/status window is blocked.**
-Allow pop-ups for the hotspot address in the browser.
+Allow pop-ups for the hotspot address.
 
-**Status page keeps refreshing.**
+**The status page keeps refreshing.**
 That is RouterOS's `refresh-timeout` setting; the meta refresh is intentional.
 
-## Performance
+</details>
 
-| Asset | Size |
-| --- | --- |
-| `login.html` | 9.2 KB |
-| `css/theme.css` | 27.4 KB |
-| `js/app.js` | 4.0 KB |
-| `js/theme.js` | 0.4 KB |
-| `img/logo.svg` | 1.2 KB |
-| `favicon.png` | 1.7 KB |
-| **First load** | **≈44 KB** (51 KB with CHAP) |
+## FAQ
 
-Uncompressed, no external requests. The README screenshots are not part of the theme.
+**Do I need Node, Sass or a build step?**
+No. The theme is plain HTML, CSS and vanilla JavaScript. Edit it and upload it.
 
-## Research notes
+**Does it work with RouterOS 6 and 7?**
+Yes — the template uses the standard hotspot servlet variables and CHAP flow.
 
-The design decisions, RouterOS template rules, captive-portal constraints and sources
-are documented in [`docs/research.md`](docs/research.md).
+**Will it work on iPhone?**
+Yes. It is designed for captive-portal mini-browsers: 16 px inputs, large touch
+targets, one column, and local assets only. CHAP requires JavaScript, as it does in
+any RouterOS theme.
+
+**Can I use my own logo and colors?**
+Yes. Replace `img/logo.svg` and edit the CSS custom properties. See
+[Make it yours](#make-it-yours).
+
+**Why not Bootstrap?**
+Bootstrap is larger than this entire theme. A captive portal needs a form, a few
+cards and a button; hand-written CSS keeps the payload small and the design coherent.
+
+**Is it free?**
+Yes, MIT licensed.
 
 ## Credits & license
 
 - Original template and concept: **Teguh Rianto** (2018).
 - Hotspot documentation: [MikroTik RouterOS manual](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md).
-- Icons: hand-written inline SVG (no icon library).
-- Fonts: system UI stack (no web fonts).
+- Research notes and sources: [docs/research.md](docs/research.md).
+- Icons: hand-written inline SVG. Fonts: system UI stack.
 - License: [MIT](LICENSE).
+- Legacy Bootstrap 4 version: [teguhrianto/responsive-mikrotik-template-bootstrap4](https://github.com/teguhrianto/responsive-mikrotik-template-bootstrap4).
 
 Not affiliated with MikroTik. “RouterOS” and “MikroTik” are trademarks of MikroTik SIA.

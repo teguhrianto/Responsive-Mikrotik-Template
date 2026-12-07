@@ -16,6 +16,7 @@ Complete rewrite of the theme ("Aurora").
 - `docs/research.md` with RouterOS template rules and sources.
 - WebP screenshots for the README.
 - New Aurora monogram logo and favicon.
+- `screenshot/showcase.webp` desktop + mobile hero image.
 
 ### Changed
 
@@ -23,6 +24,8 @@ Complete rewrite of the theme ("Aurora").
   `radvert.html`, `rlogin.html` and `redirect.html` rewritten with semantic HTML5.
 - `errors.txt` rewritten in friendlier language (English + Latvian).
 - Login now supports the modern `target` language switcher (`EN` / `LV`).
+- Product-style README with a desktop/mobile showcase, screens gallery, RouterOS
+  feature table and a collapsible reference.
 
 ### Removed
 

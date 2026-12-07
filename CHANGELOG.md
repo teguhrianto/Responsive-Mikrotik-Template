@@ -12,7 +12,7 @@ Complete rewrite of the theme ("Aurora").
   skip link, reduced-motion support and 16 px inputs.
 - Session overview with stat cards and a proportional download/upload bar.
 - Post-login, logout, error and advertisement pages restyled to match.
-- Complete Latvian page set (`lv/`) in the new design.
+- Complete Indonesian page set (`id/`) in the new design.
 - `docs/research.md` with RouterOS template rules and sources.
 - WebP screenshots for the README.
 - New Aurora monogram logo and favicon.
@@ -22,8 +22,8 @@ Complete rewrite of the theme ("Aurora").
 
 - `login.html`, `status.html`, `logout.html`, `alogin.html`, `error.html`,
   `radvert.html`, `rlogin.html` and `redirect.html` rewritten with semantic HTML5.
-- `errors.txt` rewritten in friendlier language (English + Latvian).
-- Login now supports the modern `target` language switcher (`EN` / `LV`).
+- `errors.txt` rewritten in friendlier language (English + Indonesian).
+- Language switcher now offers English and Indonesian (`EN` / `ID`).
 - Product-style README with a desktop/mobile showcase, screens gallery, RouterOS
   feature table and a collapsible reference.
 

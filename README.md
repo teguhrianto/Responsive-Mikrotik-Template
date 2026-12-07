@@ -63,9 +63,9 @@ Every page in the guest journey is designed — not just the login.
 | --- | --- |
 | <img src="screenshot/login-mobile.webp" alt="Mobile login" width="280"> | <img src="screenshot/status-mobile.webp" alt="Mobile session" width="280"> |
 
-The same layout is available in Latvian, with its own translated error messages:
+The same layout is available in Indonesian, with its own translated error messages:
 
-<img src="screenshot/login-lv-mobile.webp" alt="Latvian mobile login" width="280">
+<img src="screenshot/login-id-mobile.webp" alt="Indonesian mobile login" width="280">
 
 ## Built for RouterOS, not just browsers
 
@@ -75,11 +75,11 @@ Aurora is a page set for the RouterOS hotspot servlet. It keeps the flows that a
 | --- | --- |
 | **HTTP-CHAP** | Hidden `sendin` form, `md5.js`, and `doLogin()` — rendered only when `$(chap-id)` exists |
 | **Trial access** | A friendly trial callout driven by `$(trial)` |
-| **Errors** | Human-readable `errors.txt` in English and Latvian, shown in a proper alert |
+| **Errors** | Human-readable `errors.txt` in English and Indonesian, shown in a proper alert |
 | **Advertisements** | `radvert.html`, blocked/pending states, and a manual fallback link |
 | **MAC login** | Hides the logout action and explains the automatic session |
 | **Session stats** | IP, MAC, uptime, time left, data used, and a proportional traffic bar |
-| **Multi-language** | English + Latvian, switchable with `target`, with per-folder `errors.txt` |
+| **Multi-language** | English + Indonesian, switchable with `target`, with per-folder `errors.txt` |
 | **WISPA / redirects** | `xml/` replies and the byte-0 `http-status` / `http-header` directives preserved |
 
 ## Fast by design
@@ -102,7 +102,7 @@ The theme makes no external requests: every font, image and script is served by 
 Three steps. No build step, no package manager, no Sass.
 
 1. **Upload the contents** of this repository to a folder on the router, for example
-   `aurora`. Include `css/`, `js/`, `img/`, `xml/`, `lv/` and `md5.js`.
+   `aurora`. Include `css/`, `js/`, `img/`, `xml/`, `id/` and `md5.js`.
 2. **Point the hotspot profile at it:**
 
    ```routeros
@@ -182,16 +182,16 @@ Leave every `$(...)` expression untouched; RouterOS replaces it on the server.
 
 ### Language
 
-English is the root page set; Latvian is in `lv/`. To add another language:
+English is the root page set; Indonesian is in `id/`. If you need another language:
 
-1. Copy `lv/` to a new folder, for example `id/`, and translate the text.
-2. Set `lang="id"` on `<html>` and keep the `../` asset paths.
+1. Copy `id/` to a new folder, for example `xx/`, and translate the text.
+2. Set `lang="xx"` on `<html>` and keep the `../` asset paths.
 3. Add a link on the login page:
-   `$(link-login-only)?dst=$(link-orig-esc)&amp;target=id`
+   `$(link-login-only)?dst=$(link-orig-esc)&amp;target=xx`
 4. Translate `errors.txt` in that folder.
 5. Add the control labels to `LABELS` in `js/app.js`.
 
-To remove Latvian, delete `lv/` and the `LV` links in `login.html`.
+To remove Indonesian, delete `id/` and the `ID` link in `login.html`.
 
 ### HTTP-CHAP
 
@@ -222,7 +222,7 @@ password. Do not rename the `login` or `sendin` forms without updating `doLogin(
 ├── js/app.js               Theme toggle, password reveal, traffic bar
 ├── img/logo.svg            Replace with your logo
 ├── xml/                    WISPA XML replies (protocol, do not restyle)
-├── lv/                     Complete Latvian page set
+├── id/                     Complete Indonesian page set
 ├── docs/research.md        Research notes and sources
 └── screenshot/             README images only — do not upload
 ```
@@ -299,8 +299,8 @@ The `chap-missing` message covers this case.
 `js/app.js` did not load, or JavaScript is disabled. The page still works; the toggle
 is an enhancement.
 
-**The LV link shows a 404.**
-Upload the `lv/` folder, or remove the `LV` link from `login.html`.
+**The ID link shows a 404.**
+Upload the `id/` folder, or remove the `ID` link from `login.html`.
 
 **iPhone zooms into the username field.**
 Do not reduce the input font below 16 px.

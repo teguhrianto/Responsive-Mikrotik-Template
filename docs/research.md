@@ -83,7 +83,7 @@ Consequences for editors:
 - A language folder can contain its own `errors.txt`; RouterOS uses the one in the
   active directory.
 - Multi-language page sets are subdirectories. The `target` query parameter selects
-  one: `?target=lv`. All `$(link-...)` variables then keep the active directory, so
+  one: `?target=id`. All `$(link-...)` variables then keep the active directory, so
   links stay inside the selected language.
 - Fallback: if a file is missing in the subdirectory, RouterOS uses the root file.
 

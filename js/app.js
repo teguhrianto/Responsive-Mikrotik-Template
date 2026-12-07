@@ -19,11 +19,11 @@
       show: "Show password",
       hide: "Hide password",
     },
-    lv: {
-      light: "Pārslēgt uz gaišo tēmu",
-      dark: "Pārslēgt uz tumšo tēmu",
-      show: "Rādīt paroli",
-      hide: "Slēpt paroli",
+    id: {
+      light: "Ganti ke tema terang",
+      dark: "Ganti ke tema gelap",
+      show: "Tampilkan kata sandi",
+      hide: "Sembunyikan kata sandi",
     },
   };
   var language = (root.lang || "en").slice(0, 2).toLowerCase();

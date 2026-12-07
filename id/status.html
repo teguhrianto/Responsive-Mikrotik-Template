@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="lv">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,13 +9,13 @@
   $(if refresh-timeout)
   <meta http-equiv="refresh" content="$(refresh-timeout-secs)">
   $(endif)
-  <title>Sesija · $(identity)</title>
+  <title>Sesi · $(identity)</title>
   <link rel="icon" type="image/png" href="../favicon.png">
   <script src="../js/theme.js"></script>
   <link rel="stylesheet" href="../css/theme.css">
 </head>
 <body class="page page--status">
-  <a class="skip-link" href="#main">Pāriet uz saturu</a>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
 
   <main class="shell" id="main">
     <section class="brand" aria-labelledby="brand-title">
@@ -23,21 +23,21 @@
         <div class="logo-tile">
           <img src="../img/logo.svg" alt="Aurora" width="64" height="64">
         </div>
-        <span class="pill"><span class="dot" aria-hidden="true"></span> Viesu Wi-Fi</span>
+        <span class="pill"><span class="dot" aria-hidden="true"></span> Wi-Fi Tamu</span>
       </div>
 
       <div class="brand-content">
         <p class="eyebrow">$(identity)</p>
-        <h1 id="brand-title">Jūs esat tiešsaistē.</h1>
+        <h1 id="brand-title">Anda online.</h1>
         $(if login-by == 'trial')
-        <p class="brand-copy">Laipni lūdzam, izmēģinājuma lietotāj! Jūsu sesija ir aktīva.</p>
+        <p class="brand-copy">Selamat datang, pengguna uji coba. Sesi Anda aktif.</p>
         $(elif login-by != 'mac')
-        <p class="brand-copy">Laipni lūdzam atpakaļ, <strong>$(username)</strong>. Jūsu sesija ir aktīva.</p>
+        <p class="brand-copy">Selamat datang kembali, <strong>$(username)</strong>. Sesi Anda aktif.</p>
         $(else)
-        <p class="brand-copy">Jūsu ierīce ir pievienota automātiski. Jūsu sesija ir aktīva.</p>
+        <p class="brand-copy">Perangkat Anda terhubung otomatis. Sesi Anda aktif.</p>
         $(endif)
 
-        <span class="session-badge"><span class="dot" aria-hidden="true"></span> Sesija aktīva</span>
+        <span class="session-badge"><span class="dot" aria-hidden="true"></span> Sesi aktif</span>
       </div>
 
       <p class="brand-foot">
@@ -45,15 +45,15 @@
           <rect x="4" y="10" width="16" height="11" rx="3"/>
           <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
         </svg>
-        Drošību nodrošina MikroTik RouterOS
+        Diamankan oleh MikroTik RouterOS
       </p>
     </section>
 
     <section class="panel" aria-labelledby="panel-title">
       <div class="panel-top">
-        <span class="step">Sesija</span>
+        <span class="step">Sesi</span>
         <div class="panel-actions">
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Pārslēgt uz tumšo tēmu">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti ke tema gelap">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="4"/>
               <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
@@ -66,8 +66,8 @@
       </div>
 
       <div class="panel-body">
-        <h2 id="panel-title">Sesijas pārskats</h2>
-        <p class="sub">Šī savienojuma aktuālā informācija.</p>
+        <h2 id="panel-title">Ringkasan sesi</h2>
+        <p class="sub">Detail koneksi saat ini.</p>
 
         $(if blocked == 'yes')
         <div class="alert alert--warning" role="alert">
@@ -76,74 +76,74 @@
             <path d="M12 9v4M12 17h.01"/>
           </svg>
           <div>
-            <strong>Nepieciešama reklāma</strong>
-            <span>Atveriet <a href="$(link-advert)" target="hotspot_advert">reklāmu</a>, lai turpinātu pārlūkošanu.</span>
+            <strong>Iklan diperlukan</strong>
+            <span>Buka <a href="$(link-advert)" target="hotspot_advert">iklan</a> untuk melanjutkan penjelajahan.</span>
           </div>
         </div>
         $(elif advert-pending == 'yes')
-        <p class="note">Ja reklāma neatvērās, <a href="$(link-advert)" target="hotspot_advert">atveriet to manuāli</a>.</p>
+        <p class="note">Jika iklan tidak terbuka, <a href="$(link-advert)" target="hotspot_advert">buka secara manual</a>.</p>
         $(endif)
 
         <dl class="stat-grid">
           <div class="stat">
-            <dt>IP adrese</dt>
+            <dt>Alamat IP</dt>
             <dd>$(ip)</dd>
           </div>
           <div class="stat stat--mac">
-            <dt>MAC adrese</dt>
+            <dt>Alamat MAC</dt>
             <dd>$(mac)</dd>
           </div>
           <div class="stat">
-            <dt>Savienojuma ilgums</dt>
+            <dt>Terhubung selama</dt>
             <dd>$(uptime)</dd>
           </div>
           <div class="stat">
             $(if session-time-left)
-            <dt>Atlicis laiks</dt>
+            <dt>Sisa waktu</dt>
             <dd>$(session-time-left)</dd>
             $(else)
-            <dt>Statuss</dt>
-            <dd>Aktīva</dd>
+            <dt>Status</dt>
+            <dd>Aktif</dd>
             $(endif)
           </div>
           <div class="stat stat--wide">
-            <dt>Izlietotie dati</dt>
+            <dt>Data terpakai</dt>
             <dd class="split">
-              <span>$(bytes-out-nice) <small>lejup</small></span>
-              <span>$(bytes-in-nice) <small>augšup</small></span>
+              <span>$(bytes-out-nice) <small>unduh</small></span>
+              <span>$(bytes-in-nice) <small>unggah</small></span>
             </dd>
           </div>
         </dl>
 
         <div class="traffic" data-traffic data-in="$(bytes-in)" data-out="$(bytes-out)">
           <div class="traffic-head">
-            <strong>Trafika sadalījums</strong>
-            <span>Šajā sesijā</span>
+            <strong>Pembagian lalu lintas</strong>
+            <span>Sesi ini</span>
           </div>
           <div class="traffic-bar" aria-hidden="true">
             <span class="traffic-down"></span>
             <span class="traffic-up"></span>
           </div>
           <div class="traffic-key">
-            <span><i aria-hidden="true"></i> Lejupielāde $(bytes-out-nice)</span>
-            <span class="is-upload"><i aria-hidden="true"></i> Augšupielāde $(bytes-in-nice)</span>
+            <span><i aria-hidden="true"></i> Unduhan $(bytes-out-nice)</span>
+            <span class="is-upload"><i aria-hidden="true"></i> Unggahan $(bytes-in-nice)</span>
           </div>
         </div>
 
         $(if refresh-timeout)
-        <p class="refresh-note">Automātiski atjaunojas ik pēc $(refresh-timeout).</p>
+        <p class="refresh-note">Diperbarui otomatis setiap $(refresh-timeout).</p>
         $(endif)
 
         $(if login-by-mac != 'yes')
         <form class="form form--logout" action="$(link-logout)" name="logout" method="post" onsubmit="return openLogout()">
-          <button class="btn btn--danger" type="submit">Atslēgties</button>
+          <button class="btn btn--danger" type="submit">Keluar</button>
         </form>
         $(else)
-        <p class="note">Šī ierīce ir pierakstījusies automātiski ar MAC adresi.</p>
+        <p class="note">Perangkat ini masuk secara otomatis menggunakan alamat MAC.</p>
         $(endif)
       </div>
 
-      <p class="panel-foot">Nodrošina <strong>MikroTik RouterOS</strong></p>
+      <p class="panel-foot">Didukung oleh <strong>MikroTik RouterOS</strong></p>
     </section>
   </main>
 
@@ -178,7 +178,7 @@
           try {
             popup.focus();
           } catch (error) {
-            /* Pārlūks var bloķēt fokusa maiņu. */
+            /* The browser may block focus changes. */
           }
         }, 800);
       }

@@ -1,29 +1,29 @@
 <!DOCTYPE html>
-<html lang="lv">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eef1f8">
   <meta http-equiv="pragma" content="no-cache">
   <meta http-equiv="expires" content="-1">
-  <meta http-equiv="refresh" content="2; url=$(link-orig)">
-  <title>Reklāma · $(identity)</title>
+  <meta http-equiv="refresh" content="2; url=$(link-redirect)">
+  <title>Terhubung · $(identity)</title>
   <link rel="icon" type="image/png" href="../favicon.png">
   <script src="../js/theme.js"></script>
   <link rel="stylesheet" href="../css/theme.css">
 </head>
-<body class="page page--advert">
-  <a class="skip-link" href="#main">Pāriet uz saturu</a>
+<body class="page page--connected">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
 
   <main class="shell shell--center" id="main">
     <section class="panel" aria-labelledby="panel-title">
       <div class="panel-top">
         <div class="panel-brand">
           <img class="panel-logo" src="../img/logo.svg" alt="Aurora" width="32" height="32">
-          <span class="step">Reklāma</span>
+          <span class="step">Terhubung</span>
         </div>
         <div class="panel-actions">
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Pārslēgt uz tumšo tēmu">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti ke tema gelap">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="4"/>
               <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
@@ -36,49 +36,40 @@
       </div>
 
       <div class="panel-body">
-        <div class="center-spinner" aria-hidden="true">
-          <span class="spinner"></span>
-        </div>
+        <svg class="checkmark" viewBox="0 0 52 52" role="img" aria-label="Berhasil terhubung">
+          <circle cx="26" cy="26" r="24"/>
+          <path d="M15 27l7 7 15-16"/>
+        </svg>
 
-        <h2 id="panel-title">Vienu mirklīti…</h2>
-        <p class="sub">Sagatavojam jūsu reklāmu.</p>
-        <p class="redirect-note">Ja nekas nenotiek, <a href="$(link-redirect)" target="hotspot_advert">atveriet reklāmu</a>.</p>
+        <h2 id="panel-title">Anda online</h2>
+        <p class="sub">Anda terhubung ke <strong>$(identity)</strong>. Mengalihkan Anda ke tujuan…</p>
+        <p class="redirect-note">Jika tidak terjadi apa-apa, <a href="$(link-redirect)">lanjutkan secara manual</a>.</p>
       </div>
 
-      <p class="panel-foot">Nodrošina <strong>MikroTik RouterOS</strong></p>
+      <p class="panel-foot">Didukung oleh <strong>MikroTik RouterOS</strong></p>
     </section>
   </main>
 
+  $(if popup == 'true')
+  <script>
+    window.open(
+      '$(link-status)',
+      'hotspot_status',
+      'toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=420,height=760'
+    );
+  </script>
+  $(endif)
+
   <script>
     (function () {
-      var popup = null;
-
-      function openOrig() {
-        if (popup) {
-          try {
-            popup.focus();
-          } catch (error) {
-            /* Pārlūks var bloķēt fokusa maiņu. */
-          }
-        }
-        window.location.href = '$(link-orig)';
+      var next = '$(link-redirect)';
+      if (!next) {
+        return;
       }
 
-      function openAd() {
-        window.location.href = '$(link-redirect)';
-      }
-
-      function openAdvert() {
-        if (window.name !== 'hotspot_advert') {
-          popup = window.open('$(link-redirect)', 'hotspot_advert', '');
-          window.setTimeout(openOrig, 1000);
-          return;
-        }
-
-        window.setTimeout(openAd, 1000);
-      }
-
-      openAdvert();
+      window.setTimeout(function () {
+        window.location.replace(next);
+      }, 1600);
     })();
   </script>
 

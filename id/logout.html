@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="lv">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eef1f8">
   <meta http-equiv="pragma" content="no-cache">
   <meta http-equiv="expires" content="-1">
-  <title>Atslēgšanās · $(identity)</title>
+  <title>Keluar · $(identity)</title>
   <link rel="icon" type="image/png" href="../favicon.png">
   <script src="../js/theme.js"></script>
   <link rel="stylesheet" href="../css/theme.css">
 </head>
 <body class="page page--logout">
-  <a class="skip-link" href="#main">Pāriet uz saturu</a>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
 
   <main class="shell" id="main">
     <section class="brand" aria-labelledby="brand-title">
@@ -20,13 +20,13 @@
         <div class="logo-tile">
           <img src="../img/logo.svg" alt="Aurora" width="64" height="64">
         </div>
-        <span class="pill"><span class="dot" aria-hidden="true"></span> Viesu Wi-Fi</span>
+        <span class="pill"><span class="dot" aria-hidden="true"></span> Wi-Fi Tamu</span>
       </div>
 
       <div class="brand-content">
         <p class="eyebrow">$(identity)</p>
-        <h1 id="brand-title">Jūs esat bezsaistē.</h1>
-        <p class="brand-copy">Jūsu sesija droši noslēdzās. Atkal piesakieties, kad esat gatavs.</p>
+        <h1 id="brand-title">Anda offline.</h1>
+        <p class="brand-copy">Sesi Anda berakhir dengan aman. Hubungkan kembali kapan pun Anda siap.</p>
       </div>
 
       <p class="brand-foot">
@@ -34,15 +34,15 @@
           <rect x="4" y="10" width="16" height="11" rx="3"/>
           <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
         </svg>
-        Drošību nodrošina MikroTik RouterOS
+        Diamankan oleh MikroTik RouterOS
       </p>
     </section>
 
     <section class="panel" aria-labelledby="panel-title">
       <div class="panel-top">
-        <span class="step">Kopsavilkums</span>
+        <span class="step">Ringkasan</span>
         <div class="panel-actions">
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Pārslēgt uz tumšo tēmu">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti ke tema gelap">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="4"/>
               <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
@@ -55,38 +55,38 @@
       </div>
 
       <div class="panel-body">
-        <h2 id="panel-title">Sesijas kopsavilkums</h2>
-        <p class="sub">Jūsu pēdējās sesijas ieraksts tīklā <strong>$(identity)</strong>.</p>
+        <h2 id="panel-title">Ringkasan sesi</h2>
+        <p class="sub">Berikut catatan sesi terakhir Anda di <strong>$(identity)</strong>.</p>
 
         <dl class="stat-grid">
           <div class="stat">
-            <dt>Lietotājvārds</dt>
+            <dt>Nama pengguna</dt>
             <dd>$(username)</dd>
           </div>
           <div class="stat">
-            <dt>IP adrese</dt>
+            <dt>Alamat IP</dt>
             <dd>$(ip)</dd>
           </div>
           <div class="stat stat--mac">
-            <dt>MAC adrese</dt>
+            <dt>Alamat MAC</dt>
             <dd>$(mac)</dd>
           </div>
           <div class="stat">
-            <dt>Sesijas laiks</dt>
+            <dt>Durasi sesi</dt>
             <dd>$(uptime)</dd>
           </div>
           <div class="stat stat--wide">
-            <dt>Izlietotie dati</dt>
+            <dt>Data terpakai</dt>
             <dd class="split">
-              <span>$(bytes-out-nice) <small>lejup</small></span>
-              <span>$(bytes-in-nice) <small>augšup</small></span>
+              <span>$(bytes-out-nice) <small>unduh</small></span>
+              <span>$(bytes-in-nice) <small>unggah</small></span>
             </dd>
           </div>
         </dl>
 
         <form class="form form--logout" action="$(link-login)" name="login" method="post" onsubmit="return openLogin()">
           <button class="btn btn--primary" type="submit">
-            Pieteikties vēlreiz
+            Masuk lagi
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
@@ -94,7 +94,7 @@
         </form>
       </div>
 
-      <p class="panel-foot">Nodrošina <strong>MikroTik RouterOS</strong></p>
+      <p class="panel-foot">Didukung oleh <strong>MikroTik RouterOS</strong></p>
     </section>
   </main>
 

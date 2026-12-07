@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="lv">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eef1f8">
   <meta http-equiv="pragma" content="no-cache">
   <meta http-equiv="expires" content="-1">
-  <title>Pieteikšanās · $(identity)</title>
+  <title>Masuk · $(identity)</title>
   <link rel="icon" type="image/png" href="../favicon.png">
   <script src="../js/theme.js"></script>
   <link rel="stylesheet" href="../css/theme.css">
 </head>
 <body class="page page--login">
-  <a class="skip-link" href="#main">Pāriet uz saturu</a>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
 
   <main class="shell" id="main">
     <section class="brand" aria-labelledby="brand-title">
@@ -20,14 +20,14 @@
         <div class="logo-tile">
           <img src="../img/logo.svg" alt="Aurora" width="64" height="64">
         </div>
-        <span class="pill"><span class="dot" aria-hidden="true"></span> Viesu Wi-Fi</span>
+        <span class="pill"><span class="dot" aria-hidden="true"></span> Wi-Fi Tamu</span>
       </div>
 
       <div class="brand-content">
         <p class="eyebrow">$(identity)</p>
-        <h1 id="brand-title">Palieciet tiešsaistē.</h1>
+        <h1 id="brand-title">Tetap terhubung.</h1>
         <p class="brand-copy">
-          Piesakieties, lai piekļūtu internetam. Ātri un vienkārši — bez lietotnes.
+          Masuk untuk online. Akses cepat dan mudah — tanpa aplikasi.
         </p>
 
         <ul class="features">
@@ -35,14 +35,14 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/>
             </svg>
-            Savienojums dažu sekunžu laikā
+            Terhubung dalam hitungan detik
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/>
               <path d="m9 12 2 2 4-4"/>
             </svg>
-            Aizsargāta pieteikšanās
+            Proses masuk yang aman
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -50,7 +50,7 @@
               <path d="M10 18h4M10 14v4"/>
               <rect x="17" y="9" width="5" height="11" rx="1.5"/>
             </svg>
-            Darbojas jebkurā ierīcē
+            Berfungsi di semua perangkat
           </li>
         </ul>
       </div>
@@ -60,19 +60,19 @@
           <rect x="4" y="10" width="16" height="11" rx="3"/>
           <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
         </svg>
-        Drošību nodrošina MikroTik RouterOS
+        Diamankan oleh MikroTik RouterOS
       </p>
     </section>
 
     <section class="panel" aria-labelledby="panel-title">
       <div class="panel-top">
-        <span class="step">Pieteikšanās</span>
+        <span class="step">Masuk</span>
         <div class="panel-actions">
-          <nav class="lang" aria-label="Valoda">
+          <nav class="lang" aria-label="Bahasa">
             <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;target=%2F" hreflang="en">EN</a>
-            <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;target=lv" hreflang="lv" aria-current="true">LV</a>
+            <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;target=id" hreflang="id" aria-current="true">ID</a>
           </nav>
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Pārslēgt uz tumšo tēmu">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti ke tema gelap">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="4"/>
               <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
@@ -85,8 +85,8 @@
       </div>
 
       <div class="panel-body">
-        <h2 id="panel-title">Laipni lūdzam</h2>
-        <p class="sub">Ievadiet savus datus, lai turpinātu uz <strong>$(identity)</strong>.</p>
+        <h2 id="panel-title">Selamat datang kembali</h2>
+        <p class="sub">Masukkan data Anda untuk melanjutkan ke <strong>$(identity)</strong>.</p>
 
         $(if error)
         <div class="alert" role="alert">
@@ -95,7 +95,7 @@
             <path d="M12 9v4M12 17h.01"/>
           </svg>
           <div>
-            <strong>Pieteikšanās neizdevās</strong>
+            <strong>Gagal masuk</strong>
             <span>$(error)</span>
           </div>
         </div>
@@ -104,10 +104,10 @@
         $(if trial == 'yes')
         <div class="trial">
           <div>
-            <strong>Tikai aplūkojat?</strong>
-            <span>Izmēģiniet tīklu bez maksas.</span>
+            <strong>Hanya ingin mencoba?</strong>
+            <span>Coba jaringan ini secara gratis.</span>
           </div>
-          <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">Sākt izmēģinājumu</a>
+          <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">Mulai uji coba</a>
         </div>
         $(endif)
 
@@ -125,7 +125,7 @@
           <input type="hidden" name="popup" value="true">
 
           <div class="field">
-            <label for="username">Lietotājvārds</label>
+            <label for="username">Nama pengguna</label>
             <div class="input-wrap">
               <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M20 21a8 8 0 0 0-16 0"/>
@@ -136,7 +136,7 @@
                 name="username"
                 type="text"
                 value="$(username)"
-                placeholder="Ievadiet lietotājvārdu"
+                placeholder="Masukkan nama pengguna"
                 autocomplete="username"
                 autocapitalize="none"
                 autocorrect="off"
@@ -149,8 +149,8 @@
 
           <div class="field">
             <div class="label-row">
-              <label for="password">Parole</label>
-              <span class="hint">Jutīgs pret reģistru</span>
+              <label for="password">Kata sandi</label>
+              <span class="hint">Peka huruf besar/kecil</span>
             </div>
             <div class="input-wrap">
               <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -161,11 +161,11 @@
                 id="password"
                 name="password"
                 type="password"
-                placeholder="Ievadiet paroli"
+                placeholder="Masukkan kata sandi"
                 autocomplete="current-password"
                 required
               >
-              <button class="password-toggle" type="button" data-password-toggle aria-label="Rādīt paroli" aria-pressed="false">
+              <button class="password-toggle" type="button" data-password-toggle aria-label="Tampilkan kata sandi" aria-pressed="false">
                 <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
                   <circle cx="12" cy="12" r="3"/>
@@ -180,17 +180,17 @@
           </div>
 
           <button class="btn btn--primary" type="submit">
-            Pieslēgties internetam
+            Hubungkan ke internet
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
           </button>
         </form>
 
-        <p class="legal">Turpinot, jūs piekrītat šī tīkla pieņemamās lietošanas politikai.</p>
+        <p class="legal">Dengan melanjutkan, Anda menyetujui kebijakan penggunaan jaringan ini.</p>
       </div>
 
-      <p class="panel-foot">Nodrošina <strong>MikroTik RouterOS</strong></p>
+      <p class="panel-foot">Didukung oleh <strong>MikroTik RouterOS</strong></p>
     </section>
   </main>
 

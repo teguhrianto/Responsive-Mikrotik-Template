@@ -1,62 +1,84 @@
-<html>
+<!DOCTYPE html>
+<html lang="lv">
 <head>
-<title>mikrotik hotspot > advertisement</title>
-<meta http-equiv="refresh" content="2; url=$(link-orig)">
-<meta http-equiv="Content-Type" content="text/html; charset=windows-1257">
-<meta http-equiv="pragma" content="no-cache">
-<meta http-equiv="expires" content="-1">
-<style type="text/css">
-<!--
-textarea,input,select {
-	background-color: #FDFBFB;
-	border: 1px #BBBBBB solid;
-	padding: 2px;
-	margin: 1px;
-	font-size: 14px;
-	color: #808080;
-}
-
-body{ color: #737373; font-size: 12px; font-family: verdana; }
-
-a, a:link, a:visited, a:active { color: #AAAAAA; text-decoration: none; font-size: 12px; }
-a:hover { border-bottom: 1px dotted #c1c1c1; color: #AAAAAA; }
-img {border: none;}
-td { font-size: 12px; color: #7A7A7A; }
-
--->
-</style>
-<script language="JavaScript">
-<!--
-    var popup = '';
-    function openOrig() {
-	if (window.focus) popup.focus();
-	location.href = '$(link-orig)';
-    }
-    function openAd() {
-	location.href = '$(link-redirect)';
-    }
-    function openAdvert() {
-	if (window.name != 'hotspot_advert') {
-		popup = open('$(link-redirect)', 'hotspot_advert', '');
-		setTimeout("openOrig()", 1000);
-		return;
-	}
-	setTimeout("openAd()", 1000);
-    }
-//-->
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef1f8">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <meta http-equiv="refresh" content="2; url=$(link-orig)">
+  <title>Reklāma · $(identity)</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/theme.css">
 </head>
-<body onLoad="openAdvert()">
-<table width="100%" height="100%">
-<tr>
-	<td align="center" valign="middle">
-	Rekl�ma.
-	<br><br>
-	Ja nekas nenotiek, atveriet
-	<a href="$(link-redirect)" target="hotspot_advert">rekl�mu</a>
-	pa�roc�gi.
-	</td>
-</tr>
-</table>
+<body class="page page--advert">
+  <a class="skip-link" href="#main">Pāriet uz saturu</a>
+
+  <main class="shell shell--center" id="main">
+    <section class="panel" aria-labelledby="panel-title">
+      <div class="panel-top">
+        <span class="step">Reklāma</span>
+        <div class="panel-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Pārslēgt uz tumšo tēmu">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <div class="center-spinner" aria-hidden="true">
+          <span class="spinner"></span>
+        </div>
+
+        <h2 id="panel-title">Vienu mirklīti…</h2>
+        <p class="sub">Sagatavojam jūsu reklāmu.</p>
+        <p class="redirect-note">Ja nekas nenotiek, <a href="$(link-redirect)" target="hotspot_advert">atveriet reklāmu</a>.</p>
+      </div>
+
+      <p class="panel-foot">Nodrošina <strong>MikroTik RouterOS</strong></p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var popup = null;
+
+      function openOrig() {
+        if (popup) {
+          try {
+            popup.focus();
+          } catch (error) {
+            /* Pārlūks var bloķēt fokusa maiņu. */
+          }
+        }
+        window.location.href = '$(link-orig)';
+      }
+
+      function openAd() {
+        window.location.href = '$(link-redirect)';
+      }
+
+      function openAdvert() {
+        if (window.name !== 'hotspot_advert') {
+          popup = window.open('$(link-redirect)', 'hotspot_advert', '');
+          window.setTimeout(openOrig, 1000);
+          return;
+        }
+
+        window.setTimeout(openAd, 1000);
+      }
+
+      openAdvert();
+    })();
+  </script>
+
+  <script src="../js/app.js" defer></script>
 </body>
 </html>

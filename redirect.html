@@ -1,12 +1,37 @@
 $(if http-status == 302)Hotspot redirect$(endif)
 $(if http-header == "Location")$(link-redirect)$(endif)
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>...</title>
-<meta http-equiv="refresh" content="0; url=$(link-redirect)">
-<meta http-equiv="pragma" content="no-cache">
-<meta http-equiv="expires" content="-1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=$(link-redirect)">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <title>Redirecting</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #eef1f8;
+      color: #0b1220;
+      font: 16px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+    }
+    p { margin: 0; color: #5b6b82; }
+    a { color: #4f6ef7; font-weight: 600; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #060a14; color: #f1f5ff; }
+      p { color: #9aa8bf; }
+      a { color: #6d8bff; }
+    }
+  </style>
 </head>
 <body>
+  <p>Redirecting to the <a href="$(link-redirect)">requested page</a>…</p>
 </body>
 </html>
